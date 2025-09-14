@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub - Votre Portail Ultime pour les Jeux PC</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons for HTML/CSS/JS (via CDN for simplicity) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+    <header class="header">
+        <a href="#home" class="logo" onclick="showSection('home-section')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad-2"><path d="M6 12v-3a3 3 0 0 1 6 0v3a3 3 0 0 1-6 0Z"/><path d="M18 12v-3a3 3 0 0 0-6 0v3a3 3 0 0 0 6 0Z"/><path d="M12 6V3"/><path d="M12 18v-3"/><path d="M6 15H3"/><path d="M18 15h3"/></svg>
+            <span>GameHub</span>
+        </a>
+        <nav class="nav-links">
+            <a href="#home" onclick="showSection('home-section')">Accueil</a>
+            <a href="#games" onclick="showSection('games-section')">Jeux</a>
+            <a href="#categories" onclick="showSection('categories-section')">Catégories</a>
+            <a href="#contact" onclick="showSection('contact-section')">Contact</a>
+            <div id="user-auth-display">
+                <!-- Content will be dynamically loaded by JavaScript -->
+            </div>
+        </nav>
+        <div class="search-bar">
+            <input type="search" placeholder="Rechercher un jeu..." class="search-input">
+            <button class="search-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <span class="sr-only">Rechercher</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home-section" class="section hero-section active">
+            <div class="hero-background"></div>
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1 class="hero-title">Votre Portail Ultime pour les Jeux PC</h1>
+                <p class="hero-description">Plongez dans un univers de divertissement avec notre vaste bibliothèque de jeux PC. Des aventures épiques aux défis stratégiques, trouvez votre prochaine obsession.</p>
+                <div class="hero-buttons">
+                    <a href="#games" class="button primary" onclick="showSection('games-section')">Explorer la Collection</a>
+                    <a href="#" class="button secondary">Comment ça marche ?</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games-section" class="section games-list-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Tous nos jeux</h2>
+                    <p class="section-description">Découvrez l'intégralité de notre collection de jeux PC, des classiques intemporels aux dernières nouveautés.</p>
+                </div>
+
+                <div class="category-filter-section">
+                    <h3 class="filter-title">Filtrer par catégorie</h3>
+                    <div id="category-buttons" class="category-buttons">
+                        <!-- Category buttons will be loaded by JavaScript -->
+                    </div>
+                </div>
+
+                <div id="games-grid" class="games-grid">
+                    <!-- Game cards will be loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Detail Section (simulated as a modal/overlay) -->
+        <div id="game-detail-overlay" class="overlay hidden">
+            <div class="overlay-content">
+                <button class="close-button" onclick="closeGameDetail()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+                <div id="game-detail-content" class="game-detail-card">
+                    <!-- Game details will be loaded by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Section -->
+        <section id="categories-section" class="section categories-page-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <h1 class="section-title">Explorer les Catégories</h1>
+                    <p class="section-description">Plongez dans notre vaste collection de jeux en explorant par genre.</p>
+                </div>
+                <div id="categories-grid" class="categories-grid">
+                    <!-- Category buttons will be loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-section" class="section contact-page-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <h1 class="section-title">Contactez Notre Équipe</h1>
+                    <p class="section-description">Que vous ayez des questions, des commentaires ou des suggestions, nous sommes là pour vous aider. N'hésitez pas à nous contacter !</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info-card">
+                        <h2 class="card-title">Informations de Contact</h2>
+                        <p class="card-description">Retrouvez-nous ou contactez-nous directement.</p>
+                        <div class="info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            <div>
+                                <h3>Email</h3>
+                                <p>support@gamehub.com</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2H7c.43 0 .85.11 1.17.38l1.24 1.86a3 3 0 0 1-.69 4.27L5.88 12.9a1 1 0 0 0 .54 1.34 10 10 0 0 0 6.11 6.11 1 1 0 0 0 1.34.54l2.54-2.54a3 3 0 0 1 4.27-.69l1.86 1.24A2 2 0 0 1 22 16.92Z"/></svg>
+                            <div>
+                                <h3>Téléphone</h3>
+                                <p>+33 1 23 45 67 89</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin"><path d="M12 12.7a1 1 0 1 0 0-1.4 1 1 0 0 0 0 1.4Z"/><path d="M19.4 15c.5 9.1-6.8 12.4-7.4 12.7-1.5.2-3.2-.4-4.4-1.5-1.9-1.9-2.5-4.2-2.1-6.7.4-2.5 1.7-4.7 3.5-6.5 1.8-1.8 4-3.1 6.5-3.5 2.5-.4 4.8.2 6.7 2.1 1.1 1.1 1.7 2.8 1.5 4.4-.3.6-3.6 7.9-12.7 7.4Z"/></svg>
+                            <div>
+                                <h3>Adresse</h3>
+                                <p>123 Rue du Jeu, 75001 Paris, France</p>
+                            </div>
+                        </div>
+                        <div class="social-media-section">
+                            <h3>Suivez-nous sur les réseaux sociaux</h3>
+                            <div class="social-icons">
+                                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                                </a>
+                                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17-18 11.6 2.2.1 4.4-.6 6-2 1.1-.9 2-2.3 2.5-3.7C14 10.6 15.5 8 17 8c1.5 0 2.8.7 3.8 1.8 1.1-.3 2.1-.6 3-1.1-.3 1.1-.9 2.1-1.8 2.7 1-.1 1.9-.4 2.8-.8z"/></svg>
+                                </a>
+                                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.5" y1="6.5" y2="6.5"/></svg>
+                                </a>
+                                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-card">
+                        <h2 class="card-title">Envoyez-nous un message</h2>
+                        <p class="card-description">Utilisez le formulaire ci-dessous pour nous contacter directement.</p>
+                        <form id="contact-form" class="contact-form">
+                            <div class="form-group">
+                                <label for="contact-name">Nom</label>
+                                <input type="text" id="contact-name" placeholder="Votre nom" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email</label>
+                                <input type="email" id="contact-email" placeholder="votre@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-subject">Sujet</label>
+                                <input type="text" id="contact-subject" placeholder="Sujet de votre message" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">Message</label>
+                                <textarea id="contact-message" placeholder="Écrivez votre message ici..." rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="button primary full-width">Envoyer le message</button>
+                            <p id="contact-status" class="form-status"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login-section" class="section login-page-section hidden">
+            <div class="login-card">
+                <h2 id="auth-title" class="card-title">Connectez-vous</h2>
+                <p id="auth-description" class="card-description">Entrez vos informations ci-dessous pour accéder à votre compte.</p>
+                <form id="auth-form" class="auth-form">
+                    <div id="username-group" class="form-group hidden">
+                        <label for="auth-username">Nom d'utilisateur</label>
+                        <input type="text" id="auth-username" placeholder="gamer_pro">
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-email">Email</label>
+                        <input type="email" id="auth-email" placeholder="m@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="auth-password">Mot de passe</label>
+                        <input type="password" id="auth-password" required>
+                    </div>
+                    <button type="submit" class="button primary full-width" id="auth-submit-button">Se connecter</button>
+                    <p id="auth-message" class="form-status"></p>
+                </form>
+                <div class="divider"><span>Ou</span></div>
+                <button class="button secondary full-width" id="toggle-auth-mode">Créer un compte</button>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile-section" class="section profile-page-section hidden">
+            <div class="container profile-grid">
+                <div class="profile-header-card">
+                    <div class="profile-avatar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-circle"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>
+                    </div>
+                    <h1 id="profile-welcome-message" class="profile-welcome-message">Bienvenue, Utilisateur!</h1>
+                    <button id="profile-logout-button" class="button destructive">Se déconnecter</button>
+                </div>
+
+                <div class="profile-content">
+                    <div class="tabs">
+                        <button class="tab-button active" data-tab="info">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            Mes Informations
+                        </button>
+                        <button class="tab-button" data-tab="games">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad-2"><path d="M6 12v-3a3 3 0 0 1 6 0v3a3 3 0 0 1-6 0Z"/><path d="M18 12v-3a3 3 0 0 0-6 0v3a3 3 0 0 0 6 0Z"/><path d="M12 6V3"/><path d="M12 18v-3"/><path d="M6 15H3"/><path d="M18 15h3"/></svg>
+                            Mes Jeux
+                        </button>
+                    </div>
+
+                    <div id="tab-content-info" class="tab-content active">
+                        <div class="info-card">
+                            <h2 class="card-title">Détails du Compte</h2>
+                            <p class="card-description">Informations de base de votre profil.</p>
+                            <div class="info-grid">
+                                <div>
+                                    <p class="info-label">Nom d'utilisateur:</p>
+                                    <p id="profile-username" class="info-value"></p>
+                                </div>
+                                <div>
+                                    <p class="info-label">Email:</p>
+                                    <p id="profile-email" class="info-value"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-content-games" class="tab-content hidden">
+                        <div class="info-card">
+                            <h2 class="card-title">Mes Jeux Téléchargés</h2>
+                            <p class="card-description">Voici les jeux que vous avez "téléchargés".</p>
+                            <div id="downloaded-games-grid" class="games-grid">
+                                <!-- Downloaded game cards will be loaded by JavaScript -->
+                            </div>
+                            <div id="no-downloaded-games" class="no-games-message hidden">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad-2"><path d="M6 12v-3a3 3 0 0 1 6 0v3a3 3 0 0 1-6 0Z"/><path d="M18 12v-3a3 3 0 0 0-6 0v3a3 3 0 0 0 6 0Z"/><path d="M12 6V3"/><path d="M12 18v-3"/><path d="M6 15H3"/><path d="M18 15h3"/></svg>
+                                <p>Vous n'avez pas encore "téléchargé" de jeux. Explorez notre collection !</p>
+                                <a href="#games" class="button primary" onclick="showSection('games-section')">Retour à l'accueil</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="logo" onclick="showSection('home-section')">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad-2"><path d="M6 12v-3a3 3 0 0 1 6 0v3a3 3 0 0 1-6 0Z"/><path d="M18 12v-3a3 3 0 0 0-6 0v3a3 3 0 0 0 6 0Z"/><path d="M12 6V3"/><path d="M12 18v-3"/><path d="M6 15H3"/><path d="M18 15h3"/></svg>
+                    <span>GameHub</span>
+                </a>
+                <p>Votre destination ultime pour les jeux PC. Plongez dans un monde de divertissement sans fin.</p>
+                <div class="social-icons">
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17-18 11.6 2.2.1 4.4-.6 6-2 1.1-.9 2-2.3 2.5-3.7C14 10.6 15.5 8 17 8c1.5 0 2.8.7 3.8 1.8 1.1-.3 2.1-.6 3-1.1-.3 1.1-.9 2.1-1.8 2.7 1-.1 1.9-.4 2.8-.8z"/></svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.5" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>Navigation</h3>
+                <nav>
+                    <a href="#home" onclick="showSection('home-section')">Accueil</a>
+                    <a href="#games" onclick="showSection('games-section')">Jeux</a>
+                    <a href="#categories" onclick="showSection('categories-section')">Catégories</a>
+                    <a href="#profile" onclick="showSection('profile-section')">Mon Profil</a>
+                </nav>
+            </div>
+
+            <div class="footer-links">
+                <h3>Support</h3>
+                <nav>
+                    <a href="#contact" onclick="showSection('contact-section')">Contact</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Aide</a>
+                </nav>
+            </div>
+
+            <div class="footer-links">
+                <h3>Légal</h3>
+                <nav>
+                    <a href="#">Conditions d'utilisation</a>
+                    <a href="#">Politique de confidentialité</a>
+                </nav>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; <span id="current-year"></span> GameHub. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Dialog -->
+    <div id="lightbox-overlay" class="overlay hidden">
+        <div class="overlay-content lightbox-content">
+            <button class="close-button" onclick="closeLightbox()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <img id="lightbox-image" src="/placeholder.svg" alt="Lightbox Image" class="lightbox-image">
+            <button class="nav-button prev-button" onclick="prevImage()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="nav-button next-button" onclick="nextImage()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
